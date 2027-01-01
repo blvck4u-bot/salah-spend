@@ -35,12 +35,26 @@ input:not([type=checkbox]){width:100%;margin-top:8px}input[type=checkbox]{width:
 .small{min-height:44px;padding:0 10px;font-size:14px}
 nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:456px;margin:auto;display:flex;border-radius:24px;padding:6px}
 nav button{flex:1;border:0;background:none;color:var(--dim);font-size:14px;padding:0}nav .sel{background:#ffffff18;color:var(--ink)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+button,input,select,.card{transition:transform .2s cubic-bezier(.3,1.6,.5,1),background-color .25s,border-color .25s,box-shadow .25s}
+@media(hover:hover){button:hover{transform:translateY(-2px);border-color:#ffffff30}}
+button:active{transform:scale(.94)}
+.enter>*{animation:rise .4s both}.enter>:nth-child(3){animation-delay:.06s}.enter>:nth-child(4){animation-delay:.12s}.enter>:nth-child(n+5){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.pop .check{animation:pop .45s}@keyframes pop{50%{transform:scale(1.4)}}
+.hero{animation:glow 5s ease-in-out infinite}.enter>.hero{animation:rise .4s both,glow 5s .4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 12px 48px #a7f3d022;border-color:#a7f3d040}}
+.marks{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.marks button{padding:6px 0;min-height:56px;font-size:11px;color:var(--dim)}.marks b{display:block;font-size:18px}
+.marks .yes b{color:var(--done)}.marks .no b{color:#FCA5A5}
+nav button{min-width:0}
+#hello{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;padding:24px;background:#09090B;transition:opacity .5s,visibility .5s}
+#hello.gone{opacity:0;visibility:hidden}#hello>*{animation:rise .7s both}#hello p{animation-delay:.25s;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div id="hello" role="button" tabindex="0"><h1></h1><p class="dim"></p></div>
 <main id="view"></main>
-<nav id="tabs"><button data-tab="prayers">Prayers</button><button data-tab="spend">Spending</button><button data-tab="more">Settings</button></nav>
+<nav id="tabs"><button data-tab="prayers">Prayers</button><button data-tab="spend">Spending</button><button data-tab="days">My days</button><button data-tab="more">Settings</button></nav>
 <script src="/app.js"></script>
 </body>
 </html>
