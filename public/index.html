@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#09090B">
+<title>Salah &amp; Spend</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#FAFAFA;--dim:#A1A1AA;--line:rgba(255,255,255,.08);--glass:rgba(255,255,255,.045);--done:#A7F3D0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(90% 45% at 50% 0,#1b2033,transparent) fixed,#09090B;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh}
+main{max-width:480px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 100px)}
+h1{font-size:28px;letter-spacing:-.03em}h2{font-size:15px;margin:22px 4px 10px}
+.dim{color:var(--dim);font-size:14px}
+.card,nav{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.card{border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 16px 40px #0006}
+.hero{text-align:center;padding:28px 16px}.big{font-size:52px;font-weight:600;letter-spacing:-.04em}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--done);transition:width .35s}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row>span:first-child{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;background:var(--glass);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:0 14px}
+button{cursor:pointer;transition:transform .1s}button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--done)}
+button.row{background:none;border-width:0 0 1px;border-radius:0;padding:0}
+.check{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--dim);display:grid;place-items:center}
+.on span:first-child{text-decoration:line-through;color:var(--dim)}.on .check{background:var(--done);border-color:var(--done);color:#000;box-shadow:0 0 16px #a7f3d066}
+.wide{width:100%;margin-top:10px}.primary{background:var(--ink);color:#000;font-weight:600}
+input:not([type=checkbox]){width:100%;margin-top:8px}input[type=checkbox]{width:24px;height:24px;accent-color:var(--done)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:44px;border-radius:99px}.chips .sel{background:var(--ink);color:#000}
+.small{min-height:44px;padding:0 10px;font-size:14px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:456px;margin:auto;display:flex;border-radius:24px;padding:6px}
+nav button{flex:1;border:0;background:none;color:var(--dim);font-size:14px;padding:0}nav .sel{background:#ffffff18;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav id="tabs"><button data-tab="prayers">Prayers</button><button data-tab="spend">Spending</button><button data-tab="more">Settings</button></nav>
+<script src="/app.js"></script>
+</body>
+</html>
